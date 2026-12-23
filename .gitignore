@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Segredos: qualquer variante de .env (inclusive .env.txt), exceto o modelo
+.env
+.env.*
+*.env
+!.env.example
+
+# Sessões salvas (storageState contém tokens/cookies de login)
+.auth/
+
+# Saídas do Playwright (podem conter screenshots e traces com dados da conta)
+test-results/
+playwright-report/
+relatorio/
+blob-report/
+playwright/.cache/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+{
+  "name": "autpagoal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automação E2E do Internet Banking PaGoal (HML) - Playwright + JavaScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:regressao": "playwright test --grep @regressao",
+    "test:permissoes": "playwright test --grep @permissoes",
+    "test:alcada": "playwright test --grep @alcada",
+    "test:headed": "playwright test --headed",
+    "limpar-sessoes": "node -e \"const fs=require('fs');for(const f of fs.existsSync('.auth')?fs.readdirSync('.auth'):[])if(f!=='controle-login.json')fs.rmSync('.auth/'+f,{recursive:true,force:true})\"",
+    "test:login": "playwright test tests/login",
+    "relatorio": "npx monocart show-report relatorio/index.html",
+    "test:pix": "playwright test tests/regressao/pix-rodizio.spec.js",
+    "test:transferencia": "playwright test tests/regressao/transferencia.spec.js tests/regressao/transferencia-rodizio.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "dotenv": "^18.0.10",
+    "monocart-reporter": "^2.15.2"
+  }
+}
